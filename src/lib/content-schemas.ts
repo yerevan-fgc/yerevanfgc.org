@@ -6,7 +6,7 @@ const timeRange = z.string().trim().regex(/^(?:[01]\d|2[0-3]):[0-5]\d\s*[–—-
 export const eventSchema = z.object({
     locale: z.literal('en'), title: z.string().trim().min(1), description: z.string().trim().optional(), tagline: z.string().trim().optional(),
     eventStatus: z.enum(['EventScheduled', 'EventCancelled', 'EventPostponed', 'EventRescheduled']).default('EventScheduled'),
-    draft: z.boolean().default(true), date: z.iso.date().nullable(), time: timeRange,
+    draft: z.boolean().default(false), date: z.iso.date().nullable(), time: timeRange,
     venueId: z.string(), announcementUrl: z.url().optional(), poster: z.string().optional(),
     posterSize: z.object({ width: z.number().int().positive(), height: z.number().int().positive() }).optional(),
   }).superRefine((event, ctx) => {

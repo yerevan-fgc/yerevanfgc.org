@@ -32,7 +32,7 @@ const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
   schema: () => z.object({
     locale: z.enum(['en', 'hy', 'ru']), title: z.string().min(1), description: z.string().trim().optional(),
-    date: z.iso.date(), draft: z.boolean().default(true),
+    date: z.iso.date(), draft: z.boolean().default(false),
     image: z.object({
       src: z.string().min(1), width: z.number().int().positive(), height: z.number().int().positive(),
       placement: z.enum(['thumbnail', 'wide']).default('thumbnail'), pixelated: z.boolean().default(false),

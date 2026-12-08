@@ -74,3 +74,10 @@ test('next-event copy prefers a tagline and otherwise falls back to description'
   assert.equal(eventWidgetText({}), undefined);
   assert.equal(eventWidgetText(undefined), undefined);
 });
+
+test('events publish by default, while explicit drafts can remain unscheduled', () => {
+  const data = { locale: 'en', title: 'Lorem ipsum', venueId: 'main', date: '2027-01-09', time: '15:00 – 20:00' };
+  assert.equal(eventSchema.parse(data).draft, false);
+  assert.equal(eventSchema.parse({ ...data, draft: true, date: null, time: null }).draft, true);
+  assert.equal(eventSchema.safeParse({ ...data, date: null, time: null }).success, false);
+});

@@ -10,11 +10,11 @@ Community website at [yerevanfgc.org](https://yerevanfgc.org), built with Astro.
 
 1. Open [src/content/events](src/content/events). To edit an event, open its folder and `en.md`, then click the pencil icon.
 2. For a new event, choose **Add file → Create new file**. Enter a filename such as `2027-01-09-event-name/en.md` and paste the template below. Use lowercase words separated by hyphens for the folder name.
-3. Fill in the details. Keep `draft: true` while preparing the event.
+3. Fill in the details.
 4. Click **Commit changes**, write a short message, and choose a new branch to open a pull request (a proposal for review). Further edits should use that same branch.
-5. When ready, change `draft` to `false`. After the pull request checks pass, merge it into `main`, or ask a maintainer to merge it. Follow the deployment in the repository's **Actions** tab.
+5. After the pull request checks pass, merge it into `main`, or ask a maintainer to merge it. Follow the deployment in the repository's **Actions** tab.
 
-**Changes merged or committed directly to `main` deploy automatically after checks pass.** A `draft: true` event stays off the public site. If you have permission to commit straight to `main`, you can do that instead of opening a pull request.
+**Changes merged or committed directly to `main` deploy automatically after checks pass.** If you have permission to commit straight to `main`, you can do that instead of opening a pull request.
 
 GitHub's **Preview** displays Markdown, not the finished site. Drafts can be viewed with the [local development server](#development); pull requests run checks but do not deploy a preview. [GitHub editor help](https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files).
 
@@ -29,7 +29,6 @@ title: "Lorem ipsum"
 date: "2027-01-09"
 time: "15:00 – 20:00"
 venueId: main
-draft: true
 tagline: "Lorem ipsum."
 description: "Lorem ipsum dolor sit amet."
 ---
@@ -42,20 +41,20 @@ Lorem ipsum dolor sit amet.
 - Dolor sit amet
 ```
 
-The settings between the two `---` lines are called **frontmatter**. Everything below the second `---` is the full event page. Keep dates quoted and write times in 24-hour format; the end must be later than the start on the same day. Times use Yerevan's timezone.
+Settings go between the `---` lines; page content goes below. Keep dates quoted and use 24-hour times.
 
 - **`title`:** event name. **`date` / `time`:** shared by every language. Keep `venueId: main` for the configured venue.
 - **`tagline`:** optional short text for the next-event sidebar only. If absent or blank, the widget uses `description`.
 - **`description`:** optional short preview for the event list, page introduction and search/social metadata.
-- **Body:** optional longer information, programme or rules. Use blank lines for paragraphs, `##` for headings, `-` for lists and `[label](https://example.com)` for links. The template supplies the page title, so do not repeat it in the body.
+- **Body:** optional longer information, programme or rules, written in [Markdown](https://www.markdownguide.org/basic-syntax/). Do not repeat the page title.
 
-An event can have just its basic facts: remove `tagline`, `description` and the body if unnecessary. An unscheduled draft can use `date: null` and `time: null`; both must be filled before publication.
+**Optional draft:** add `draft: true` to keep an unfinished event off the public site. Remove that line when ready to publish.
 
-The folder determines the page URL, for example `/events/2027-01-09-event-name/`. **Keep the folder name when changing an existing event's date or title**, so shared links keep working. The nearest upcoming or ongoing published event is featured automatically; if none remain, the latest past event stays featured. The event list adds **More** when the event has a Markdown body.
+The folder determines the page URL, for example `/events/2027-01-09-event-name/`. **Keep the folder name when changing an existing event's date or title**, so shared links keep working.
 
 ### Posters, status and translations
 
-- **Poster:** on your content branch, open [public/events](public/events) and choose **Add file → Upload files**. Commit the image there, then add the fields below to the event. Use its actual pixel dimensions; the title supplies its alt text.
+- **Poster:** on your content branch, open [public/events](public/events) and choose **Add file → Upload files**. Commit the image there, then add the fields below to the event. Use its actual pixel dimensions.
 
   ```yaml
   poster: "/events/event-poster.webp"
@@ -63,7 +62,7 @@ The folder determines the page URL, for example `/events/2027-01-09-event-name/`
   ```
 
 - **Status:** optionally set `eventStatus` to `EventCancelled`, `EventPostponed` or `EventRescheduled`. If omitted, it is `EventScheduled`. `announcementUrl` can link to an external announcement.
-- **Translations:** English is sufficient. Add `ru.md` or `hy.md` in the same folder with the matching `locale`, translated `title`, optional `tagline` / `description`, and Markdown body. Do not copy date, time, venue or poster settings: those come from `en.md`. Missing text fields and an empty translated body fall back to English. An explicit empty description hides it; an empty tagline makes the widget use the description. A translation may use `draft: true` while being prepared; production then falls back to English. A draft English event remains unpublished in every language.
+- **Translations:** English is sufficient. Add `ru.md` or `hy.md` in the same folder with the matching `locale`, translated `title`, optional `tagline` / `description`, and Markdown body. Do not copy date, time, venue or poster settings: those come from `en.md`. Missing translations fall back to English.
 
 ### Using local Git instead
 
@@ -91,15 +90,14 @@ Use the **same GitHub or local Git workflow** as events, but create `src/content
 locale: en
 title: "Lorem ipsum"
 date: "2027-01-10"
-draft: true
 description: "Lorem ipsum dolor sit amet."
 ---
 
 Lorem ipsum dolor sit amet.
 ```
 
-- `description` is optional preview text and page metadata. The body is the full post; use `##` for its subheadings. Without a description, the preview still shows the title, date, optional image and **More**.
-- Set `draft: false` to publish. The homepage shows the latest three posts; `/news/` lists all posts newest first. Individual pages use `/news/post-name/`. Keep the folder name stable.
+- `description` is optional preview text and page metadata. Write the full post below the second `---`.
+- Posts publish when merged into `main`. Optionally add `draft: true` to keep a post unpublished; remove it when ready. The homepage shows the latest three posts; `/news/` lists all posts newest first. Individual pages use `/news/post-name/`. Keep the folder name stable.
 - English alone is enough. Optional `ru.md` / `hy.md` files replace the **whole post**, including frontmatter and images, so copy its date and media settings as needed. Unlike events, news translations do not inherit individual fields. Missing or draft translations fall back to published English. Each language file has its own `draft` flag.
 - For an optional image, upload it under `public/` and add the following frontmatter. Use actual dimensions; `thumbnail` sits beside the text, while `wide` spans the reading column. Add `pixelated: true` inside `image` only for pixel art.
 
@@ -166,6 +164,12 @@ Tests inspect `dist/`, so build before testing. `npm run preview` serves the pro
 - Images under `public/` are served directly. Game PNGs use 228×124 canvases and per-entry optical offsets. The masthead is a PNG rendered from Bungee Spice; its license is in `public/ui/`. Runtime fonts are self-hosted Golos Text and Noto Sans Armenian, with licenses under `public/fonts/`.
 - Use `Link.astro` for links: external HTTP/HTTPS links open in a new tab with `noopener noreferrer`; internal links stay in the same tab. `src/markdown/rehype-editorial.ts` applies the same policy to Markdown and renders news media.
 - The GIF picker in `src/lib/gifs.ts` advances every Monday in `site.timezone`, on page load. A deterministic shuffled order shows each GIF once before repeating. Changing the catalogue or `rotationSeed` changes the schedule; no storage or scheduled build is needed.
+
+### Content behavior
+
+- The nearest upcoming or ongoing published event is featured automatically, falling back to the latest past event. The list shows **More** only when the resolved Markdown body is nonempty.
+- Event drafts may have `date: null` and `time: null`; published events require both. An English event marked `draft: true` is hidden in every language.
+- Event translations inherit missing fields and an empty body from English. An explicit empty description hides it; an empty tagline falls back to the description. A draft translation uses English in production.
 
 ### Public configuration and SEO
 
