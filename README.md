@@ -8,15 +8,15 @@ Community website at [yerevanfgc.org](https://yerevanfgc.org), built with Astro.
 
 ### Add or edit an event on GitHub
 
-1. Open [src/content/events](src/content/events). To edit an event, open its folder and `en.md`, then click the pencil icon.
+1. Select the `main` branch and open [src/content/events](src/content/events). To edit an event, open its folder and `en.md`, then click the pencil icon.
 2. For a new event, choose **Add file → Create new file**. Enter a filename such as `2027-01-09-event-name/en.md` and paste the template below. Use lowercase words separated by hyphens for the folder name.
 3. Fill in the details.
-4. Click **Commit changes**, write a short message, and choose a new branch to open a pull request (a proposal for review). Further edits should use that same branch.
-5. After the pull request checks pass, merge it into `main`, or ask a maintainer to merge it. Follow the deployment in the repository's **Actions** tab.
+4. Click **Commit changes**, write a short message, select **Commit directly to the `main` branch**, and confirm.
+5. Follow the deployment in the repository's **Actions** tab. Once it succeeds, check the updated site.
 
-**Changes merged or committed directly to `main` deploy automatically after checks pass.** If you have permission to commit straight to `main`, you can do that instead of opening a pull request.
+**Every commit to `main` automatically builds, checks and deploys the site.**
 
-GitHub's **Preview** displays Markdown, not the finished site. Drafts can be viewed with the [local development server](#development); pull requests run checks but do not deploy a preview. [GitHub editor help](https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files).
+GitHub's **Preview** displays Markdown, not the finished site. Drafts can be viewed with the [local development server](#development). [GitHub editor help](https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files).
 
 ### Event template
 
@@ -46,7 +46,7 @@ Settings go between the `---` lines; page content goes below. Keep dates quoted 
 - **`title`:** event name. **`date` / `time`:** shared by every language. Keep `venueId: main` for the configured venue.
 - **`tagline`:** optional short text for the next-event sidebar only. If absent or blank, the widget uses `description`.
 - **`description`:** optional short preview for the event list, page introduction and search/social metadata.
-- **Body:** optional longer information, programme or rules, written in [Markdown](https://www.markdownguide.org/basic-syntax/). Do not repeat the page title.
+- **Body:** optional longer information, programme or rules, written in [Markdown](https://www.markdownguide.org/basic-syntax/).
 
 **Optional draft:** add `draft: true` to keep an unfinished event off the public site. Remove that line when ready to publish.
 
@@ -54,7 +54,7 @@ The folder determines the page URL, for example `/events/2027-01-09-event-name/`
 
 ### Posters, status and translations
 
-- **Poster:** on your content branch, open [public/events](public/events) and choose **Add file → Upload files**. Commit the image there, then add the fields below to the event. Use its actual pixel dimensions.
+- **Poster:** on `main`, open [public/events](public/events) and choose **Add file → Upload files**. Commit the image there, then add the fields below to the event. Use its actual pixel dimensions.
 
   ```yaml
   poster: "/events/event-poster.webp"
@@ -70,16 +70,15 @@ With a local checkout, use the same files and template:
 
 ```sh
 git switch main
-git pull
-git switch -c content/new-event
+git pull --ff-only origin main
 # Add or edit the event and any images, then run the development checks below.
 git add src/content/events/2027-01-09-event-name/
 # If you added a poster, stage that specific file too.
 git commit -m "Add new event"
-git push -u origin content/new-event
+git push origin main
 ```
 
-Open a pull request on GitHub and merge after checks pass. Use a fresh branch name for each change.
+Pushing to `main` starts deployment automatically. Check the **Actions** tab for the result.
 
 ## News
 
@@ -97,7 +96,7 @@ Lorem ipsum dolor sit amet.
 ```
 
 - `description` is optional preview text and page metadata. Write the full post below the second `---`.
-- Posts publish when merged into `main`. Optionally add `draft: true` to keep a post unpublished; remove it when ready. The homepage shows the latest three posts; `/news/` lists all posts newest first. Individual pages use `/news/post-name/`. Keep the folder name stable.
+- Posts publish when committed and pushed to `main`. Optionally add `draft: true` to keep a post unpublished; remove it when ready. The homepage shows the latest three posts; `/news/` lists all posts newest first. Individual pages use `/news/post-name/`. Keep the folder name stable.
 - English alone is enough. Optional `ru.md` / `hy.md` files replace the **whole post**, including frontmatter and images, so copy its date and media settings as needed. Unlike events, news translations do not inherit individual fields. Missing or draft translations fall back to published English. Each language file has its own `draft` flag.
 - For an optional image, upload it under `public/` and add the following frontmatter. Use actual dimensions; `thumbnail` sits beside the text, while `wide` spans the reading column. Add `pixelated: true` inside `image` only for pixel art.
 
@@ -145,7 +144,7 @@ npm run astro -- dev logs
 npm run astro -- dev stop
 ```
 
-Before merging code or locally edited content:
+Before pushing code or locally edited content:
 
 ```sh
 npm run check
@@ -183,7 +182,6 @@ Analytics requires `analytics.enabled: true` and a `G-…` measurement ID. It lo
 
 [.github/workflows/astro.yml](.github/workflows/astro.yml) installs locked dependencies, checks types, builds and tests:
 
-- Pull requests to `main` run validation only.
 - Pushes to `main` and manual workflow runs deploy `dist/` to GitHub Pages after validation passes. Check the **Actions** tab for success or a failing step.
 - Repository **Settings → Pages** uses **GitHub Actions** as the source and `yerevanfgc.org` as the custom domain. DNS must point to GitHub Pages. The build takes its canonical URL from `site.url` and expects hosting at the domain root; a `github.io/repository/` subpath needs asset/locale-link changes.
 - Dates, the featured event and calendar grouping are resolved at build time. Rebuild to reflect the passage of time; the weekly GIF rotation runs in the browser independently.
