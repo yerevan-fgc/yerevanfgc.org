@@ -1,0 +1,8 @@
+---
+import { getEvents } from '../../lib/event-content';
+import CommunityPage from '../../components/CommunityPage.astro';
+export async function getStaticPaths() {
+  return (await getEvents('en')).map(event => ({ params: { event: event.id }, props: { event } }));
+}
+---
+<CommunityPage locale="en" view="event" eventDetail={Astro.props.event} />

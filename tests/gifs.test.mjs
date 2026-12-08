@@ -22,6 +22,21 @@ test('weekly picker is stable across refreshes and handles empty/single catalogu
   assert.ok(selections.size > 1, 'Weekly seed changes the selected GIF over time');
 });
 
+test('shuffled rotation covers every GIF once and never repeats at cycle boundaries', () => {
+  const epoch = Date.parse('2026-12-07T12:00:00+04:00');
+  const week = 7 * 86400000;
+  for (const count of [2, 3, 15]) {
+    const gifs = Object.freeze(Array.from({ length: count }, (_, index) => `gif-${index}`));
+    const choices = Array.from({ length: count * 8 }, (_, offset) => pickGif(gifs, new Date(epoch + (offset - count * 4) * week)));
+    // Any complete rotation includes all entries, even across the epoch or cycle boundary.
+    for (let start = 0; start <= choices.length - count; start++) {
+      assert.deepEqual([...new Set(choices.slice(start, start + count))].sort(), [...gifs].sort());
+    }
+    for (let index = 1; index < choices.length; index++) assert.notEqual(choices[index], choices[index - 1]);
+    assert.deepEqual([...gifs], Array.from({ length: count }, (_, index) => `gif-${index}`), 'Catalogue is not mutated');
+  }
+});
+
 test('weeks switch at Monday midnight in Yerevan, including year boundaries', () => {
   assert.equal(gifWeekKey(new Date('2026-11-15T19:59:59Z')), '2026-11-09');
   assert.equal(gifWeekKey(new Date('2026-11-15T20:00:00Z')), '2026-11-16');

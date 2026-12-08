@@ -1,10 +1,10 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
-import { eventSchema, communitySchema, gifSchema, backgroundSchema } from './lib/content-schemas';
+import { eventContentSchema, communitySchema, gifSchema, backgroundSchema } from './lib/content-schemas';
 const events = defineCollection({
-  loader: glob({ pattern: '*.json', base: './src/content/events' }),
-  schema: eventSchema,
+  loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
+  schema: () => eventContentSchema,
 });
 const pages = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/pages' }),
@@ -30,8 +30,8 @@ const about = defineCollection({
 });
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
-  schema: z.object({
-    locale: z.enum(['en', 'hy', 'ru']), title: z.string().min(1),
+  schema: () => z.object({
+    locale: z.enum(['en', 'hy', 'ru']), title: z.string().min(1), description: z.string().trim().optional(),
     date: z.iso.date(), draft: z.boolean().default(true),
     image: z.object({
       src: z.string().min(1), width: z.number().int().positive(), height: z.number().int().positive(),

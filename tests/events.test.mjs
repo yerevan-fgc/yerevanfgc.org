@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { eventState, eventTimestamps, formatEventDate, resolveFeatured } from '../src/lib/events.ts';
+import { eventState, eventTimestamps, formatEventDate, resolveFeatured, eventWidgetText } from '../src/lib/events.ts';
 import { eventSchema } from '../src/lib/content-schemas.ts';
 
 const event = { draft: false, date: '2026-11-15', time: '18:00 – 22:00' };
@@ -47,13 +47,10 @@ test('featured event selects upcoming or ongoing events, then falls back to late
   assert.throws(() => resolveFeatured([next], 'elsewhere'), /Unknown venue/);
 });
 test('event schema validates date and 24-hour ranges, normalizing dash variants', () => {
-  const text = { title: 'Lorem ipsum', tagline: 'Dolor sit amet.' };
-  const data = { ...event, venueId: 'main', translations: { en: text, hy: text, ru: text } };
+  const data = { ...event, locale: 'en', title: 'Lorem ipsum', venueId: 'main' };
   assert.equal(eventSchema.safeParse(data).success, true);
-  for (const tagline of ['', '   ']) {
-    const blankText = { ...text, tagline };
-    const parsed = eventSchema.parse({ ...data, translations: { en: blankText, hy: blankText, ru: blankText } });
-    assert.equal(parsed.translations.en.tagline, '');
+  for (const description of ['', '   ']) {
+    assert.equal(eventSchema.parse({ ...data, description }).description, '');
   }
   for (const time of ['15:00 – 20:00', '15:00-20:00', '15:00 — 20:00']) {
     assert.equal(eventSchema.parse({ ...data, time }).time, '15:00 – 20:00');
@@ -64,6 +61,16 @@ test('event schema validates date and 24-hour ranges, normalizing dash variants'
   for (const date of [null, '2026-02-30', '07/11/2026']) {
     assert.equal(eventSchema.safeParse({ ...data, date }).success, false);
   }
-  assert.equal(eventSchema.safeParse({ ...data, translations: { en: text, ru: text } }).success, false);
+  assert.equal(eventSchema.safeParse({ ...data, title: '' }).success, false);
   assert.equal(eventSchema.safeParse({ ...data, draft: true, date: null, time: null }).success, true);
+});
+
+test('next-event copy prefers a tagline and otherwise falls back to description', () => {
+  assert.equal(eventWidgetText({ tagline: 'Short hook', description: 'Longer preview' }), 'Short hook');
+  for (const tagline of [undefined, '', '   ']) {
+    assert.equal(eventWidgetText({ tagline, description: 'Longer preview' }), 'Longer preview');
+  }
+  assert.equal(eventWidgetText({ tagline: 'Short hook' }), 'Short hook');
+  assert.equal(eventWidgetText({}), undefined);
+  assert.equal(eventWidgetText(undefined), undefined);
 });

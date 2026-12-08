@@ -1,18 +1,26 @@
 ---
 import Link from './Link.astro';
-import { getCollection, getEntry, render } from 'astro:content';
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import EventCard from './EventCard.astro';
 import EventList from './EventList.astro';
+import EventDetail from './EventDetail.astro';
+import { getEvents, eventStructuredData, type EventEntry } from '../lib/event-content';
 import StageSelect from './StageSelect.astro';
 import NewsEntry from './NewsEntry.astro';
+import { translationGroup } from '../lib/translations';
+import { getNews } from '../lib/news-content';
+import NewsDetail from './NewsDetail.astro';
+import NewsList from './NewsList.astro';
 import GifOfWeek from './GifOfWeek.astro';
 import { site, locales, localePath, type Locale } from '../config/site';
 import { languageNames, ui } from '../i18n/ui';
-import { resolveFeatured, eventTimestamps } from '../lib/events';
-interface Props { locale: Locale; view?: 'home' | 'events' }
-const { locale, view = 'home' } = Astro.props;
-const pagePath = view === 'events' ? 'events/' : '';
+import { resolveFeatured } from '../lib/events';
+interface Props { locale: Locale; view?: 'home' | 'events' | 'event' | 'news' | 'update'; eventDetail?: EventEntry; newsDetail?: CollectionEntry<'news'> }
+const { locale, view = 'home', eventDetail, newsDetail } = Astro.props;
+if (view === 'event' && !eventDetail) throw new Error('Missing event detail.');
+if (view === 'update' && !newsDetail) throw new Error('Missing news detail.');
+const pagePath = newsDetail ? `news/${translationGroup(newsDetail.id)}/` : view === 'news' ? 'news/' : view === 'event' ? `events/${eventDetail!.id}/` : view === 'events' ? 'events/' : '';
 const t = ui[locale];
 const page = await getEntry('pages', locale);
 if (!page) throw new Error(`Missing page content for ${locale}`);
@@ -20,29 +28,18 @@ const copy = page.data;
 const about = await getEntry('about', locale);
 if (!about) throw new Error(`Missing About us content for ${locale}`);
 const { Content: AboutContent } = await render(about);
-const event = resolveFeatured(await getCollection('events'), site.venue.id, site.timezone);
+const event = resolveFeatured(await getEvents(locale), site.venue.id, site.timezone);
 const games = (await getCollection('games')).sort((a,b) => a.data.order - b.data.order);
-const news = (await getCollection('news')).filter(entry => entry.data.locale === locale && (!entry.data.draft || import.meta.env.DEV)).sort((a, b) => b.data.date.localeCompare(a.data.date)).slice(0, 3);
+const news = (await getNews(locale)).slice(0, 3);
 const community = await getEntry('community', 'home');
 // Omit links to the news section when there are no published entries.
 const badges = community?.data.badges.filter(link => link.href !== '#news' || news.length > 0) ?? [];
-const nav = view === 'events'
+const nav = ['event', 'news', 'update'].includes(view) ? [] : view === 'events'
   ? [['upcoming-events', t.upcomingEvents], ['past-events', t.pastEvents]]
-  : [['about', t.about], ...(news.length ? [['news', t.news]] : []), ['next-event', t.nextEvent], ['games', t.games], ['faq', t.faq], ['location', t.location]];
-const eventDates = event ? eventTimestamps(event.data, site.timezone) : undefined;
-const eventSchema = event && !event.data.draft && eventDates && site.venue.name && site.venue.address ? {
-  '@context': 'https://schema.org', '@type': 'Event', name: event.data.translations[locale].title,
-  description: event.data.translations[locale].description ?? event.data.translations[locale].tagline,
-  startDate: eventDates.start, endDate: eventDates.end,
-  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  eventStatus: `https://schema.org/${event.data.eventStatus}`,
-  organizer: { '@type': 'Organization', name: site.name, url: site.url },
-  location: { '@type': 'Place', name: site.venue.name, address: site.venue.address },
-  url: new URL(localePath(locale) + '#next-event', site.url).href,
-  ...(event.data.poster ? { image: new URL(event.data.poster, site.url).href } : {}),
-} : undefined;
+  : [['about', t.about], ['faq', t.faq], ['location', t.location]];
+const eventSchema = eventDetail ? eventStructuredData(eventDetail, locale) : undefined;
 ---
-<Layout locale={locale} title={view === 'events' ? `${t.events} | ${site.name}` : copy.title} description={copy.description} eventSchema={view === 'home' ? eventSchema : undefined} pagePath={pagePath}>
+<Layout locale={locale} title={newsDetail ? `${newsDetail.data.title} | ${site.name}` : view === 'news' ? `${t.news} | ${site.name}` : eventDetail ? `${eventDetail.data.title} | ${site.name}` : view === 'events' ? `${t.events} | ${site.name}` : copy.title} description={newsDetail?.data.description || eventDetail?.data.description || copy.description} eventSchema={eventSchema} indexable={!eventDetail?.data.draft && !newsDetail?.data.draft} pagePath={pagePath}>
   <div class="site-shell">
     <header class="masthead">
       <div class="masthead-banner">
@@ -62,9 +59,10 @@ const eventSchema = event && !event.data.draft && eventDates && site.venue.name 
           <h2>{t.navigation}</h2>
           <ul class="navigation-pages">
             <li><Link href={localePath(locale)} aria-current={view === 'home' ? 'page' : undefined}>{t.home}</Link></li>
-            <li><Link href={localePath(locale) + 'events/'} aria-current={view === 'events' ? 'page' : undefined}>{t.events}</Link></li>
+            <li><Link href={localePath(locale) + 'news/'} aria-current={['news', 'update'].includes(view) ? 'page' : undefined}>{t.news}</Link></li>
+            <li><Link href={localePath(locale) + 'events/'} aria-current={['events', 'event'].includes(view) ? 'page' : undefined}>{t.events}</Link></li>
           </ul>
-          <ul class="navigation-sections">{nav.map(([id,label]) => <li><Link href={`#${id}`}>{label}</Link></li>)}</ul>
+          {nav.length > 0 && <ul class="navigation-sections">{nav.map(([id,label]) => <li><Link href={`#${id}`}>{label}</Link></li>)}</ul>}
         </nav>
         <section class="community-links" aria-labelledby="updates-heading">
           <h2 id="updates-heading">{t.updates}</h2>
@@ -75,14 +73,15 @@ const eventSchema = event && !event.data.draft && eventDates && site.venue.name 
       </aside>
       <div class="content-column">
       <main id="main" class="main-column" tabindex="-1">
-        {view === 'events' ? <EventList locale={locale} /> : <>
+        {newsDetail ? <NewsDetail entry={newsDetail} locale={locale} /> : view === 'news' ? <NewsList locale={locale} /> : eventDetail ? <EventDetail event={eventDetail} locale={locale} /> : view === 'events' ? <EventList locale={locale} /> : <>
         <section class="introduction" id="about" aria-labelledby="intro-heading">
           <h1 id="intro-heading">{t.about}</h1>
           <div class="markdown-body"><AboutContent /></div>
         </section>
         {news.length > 0 && <section class="news-section" id="news" aria-labelledby="news-heading">
           <h2 id="news-heading">{t.news}</h2>
-          {news.map(entry => <NewsEntry entry={entry} />)}
+          {news.map(entry => <NewsEntry entry={entry} locale={locale} />)}
+          <p class="news-archive-link"><Link href={localePath(locale) + 'news/'}>{t.allNews} →</Link></p>
         </section>}
         <section class="faq-section" id="faq" aria-labelledby="faq-heading">
           <h2 id="faq-heading">{t.faq}</h2>
@@ -103,7 +102,7 @@ const eventSchema = event && !event.data.draft && eventDates && site.venue.name 
       <p class="footer-note">{t.disclaimer}</p></footer>
       </div>
       <aside class="right-rail">
-        <EventCard locale={locale} event={event} />
+        {!eventDetail && !newsDetail && <EventCard locale={locale} event={event} />}
         <section class="games-section" id="games" aria-labelledby="games-heading">
           <h2 id="games-heading">{t.games}</h2>
           <ul class="games-list">{games.map(({ data }) => {

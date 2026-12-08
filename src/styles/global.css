@@ -341,6 +341,7 @@ section {
 }
 /* A few compact graphic controls, separate from ordinary document links. */
 .social-link,
+.raised-link,
 .site-footer [data-back-top],
 .gif-motion-toggle {
   display: inline-flex;
@@ -357,10 +358,12 @@ section {
   line-height: 1.3;
   text-decoration: none;
 }
+.raised-link:visited,
 .social-link:visited,
 .site-footer [data-back-top]:visited {
   color: var(--link);
 }
+.raised-link:hover,
 .social-link:hover,
 .site-footer [data-back-top]:hover,
 .gif-motion-toggle:hover {
@@ -368,12 +371,14 @@ section {
   border-top-color: var(--accent-bright);
   border-left-color: var(--accent-bright);
 }
+.raised-link:active,
 .social-link:active,
 .site-footer [data-back-top]:active,
 .gif-motion-toggle:active {
   border-color: var(--rule) var(--edge-light) var(--edge-light) var(--rule);
   background: var(--paper);
 }
+.raised-link:focus-visible,
 .social-link:focus-visible,
 .site-footer [data-back-top]:focus-visible,
 .gif-motion-toggle:focus-visible {
@@ -469,7 +474,7 @@ section {
 img.pixel-art {
   image-rendering: pixelated;
 }
-.news-entry h3 {
+.news-entry :is(h2, h3) {
   margin: 3px 0 7px;
   color: var(--heading);
   font-size: 18px;
@@ -578,9 +583,6 @@ address {
   margin: 3px 0;
   font-size: 18px;
   overflow-wrap: anywhere;
-}
-.event-tagline {
-  font-size: 15px;
 }
 .event-poster-link {
   display: block;
@@ -1017,7 +1019,7 @@ address {
 }
 
 /* Event and news titles retain a clear size hierarchy in the body face. */
-.news-entry h3, .event-title, .event-list-copy h3 {
+.news-entry :is(h2, h3), .event-title, .event-list-copy h3 {
   font-family: var(--font-body);
   font-weight: 700;
   line-height: 1.4;
@@ -1029,3 +1031,40 @@ address {
   padding-top: 5px;
   border-top: 1px dotted var(--rule);
 }
+
+/* Event pages remain compact documents; a missing body leaves no empty section. */
+.event-title a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; cursor: pointer; }
+.event-title a:hover { color: var(--hover); text-decoration-color: currentColor; }
+.event-notice .event-facts { margin-bottom: 0; }
+.event-more {
+  display: flex;
+  width: fit-content;
+  margin-top: 3px;
+}
+.event-page-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.event-page-overview.has-poster { grid-template-columns: minmax(0, 1fr) 160px; }
+.event-page-description { margin: 0 0 12px; font-size: 17px; }
+.event-page-poster { display: block; }
+.event-page-poster img { display: block; width: 100%; height: auto; }
+.event-page-links { margin-top: 6px; font-size: 14px; }
+.event-page-body { margin-top: 18px; }
+.event-page-body p, .event-page-body li { font-size: 17px; }
+.event-page-body > :first-child { margin-top: 0; }
+.event-page-back { margin-top: 18px; font-size: 14px; }
+.event-page-status { color: var(--accent-bright); margin-bottom: 10px; }
+@media (max-width: 640px) {
+  .event-page-overview.has-poster { grid-template-columns: minmax(0, 1fr); }
+  .event-page-poster { width: min(200px, 100%); margin-inline: auto; }
+}
+
+.news-entry :is(h2, h3) a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.news-entry :is(h2, h3) a:hover { color: var(--hover); text-decoration-color: currentColor; }
+.news-more { margin-top: 8px; font-size: 13px; }
+.news-archive-link { margin-top: 14px; font-size: 14px; }
+.news-page-dateline { color: var(--accent-bright); font-size: 14px; margin-bottom: 12px; }
+.news-page-dateline small { color: var(--muted); font-size: inherit; }
+.news-page-body { display: flow-root; }
+.news-page-body p, .news-page-body li { font-size: 17px; }
+.news-page-back { clear: both; margin-top: 18px; font-size: 14px; }
+
+.event-list-more { margin-top: 6px; }

@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Link from './Link.astro';
+import type { EventEntry } from '../lib/event-content';
+import { formatEventDate } from '../lib/events';
+import { site, localePath, type Locale } from '../config/site';
+import { ui } from '../i18n/ui';
+interface Props { event: EventEntry; locale: Locale }
+const { event, locale } = Astro.props;
+const { data } = event;
+const t = ui[locale];
+const hasBody = !!event.contentEntry.body?.trim();
+const { Content } = await render(event.contentEntry);
+const status = data.eventStatus === 'EventScheduled' ? undefined : ({ EventCancelled: t.cancelled, EventPostponed: t.postponed, EventRescheduled: t.rescheduled })[data.eventStatus];
+if (data.venueId !== site.venue.id) throw new Error(`Unknown venue "${data.venueId}" in event "${event.id}".`);
+---
+<section class="event-page">
+  <h1 lang={event.titleLocale}>{data.title}</h1>
+  {data.draft && <p class="event-list-status">{t.preview}</p>}
+  {status && <p class="event-page-status"><strong>{status}</strong></p>}
+  <div class:list={['event-page-overview', { 'has-poster': !!data.poster }]}>
+    <div>
+      {data.description && <p class="event-page-description" lang={event.descriptionLocale}>{data.description}</p>}
+      <dl class="event-facts">
+        <div><dt>{t.date}</dt><dd>{data.date ? <time datetime={data.date}>{formatEventDate(data.date, locale)} {data.date.slice(0, 4)}</time> : '—'}{data.time && <span class="event-time">{data.time}</span>}</dd></div>
+        <div><dt>{t.place}</dt><dd>{[site.venue.name, site.venue.address].filter(Boolean).join(' · ') || '—'}</dd></div>
+      </dl>
+      {site.venue.directionsUrl && <p class="event-page-links"><Link href={site.venue.directionsUrl}>{t.directions}</Link></p>}
+      {data.announcementUrl && <p class="event-page-links"><Link href={data.announcementUrl}>{t.announcement}</Link></p>}
+    </div>
+    {data.poster && <Link class="event-page-poster" href={data.poster}><img src={data.poster} alt={data.title} width={data.posterSize?.width} height={data.posterSize?.height} /></Link>}
+  </div>
+  {hasBody && <div class="event-page-body markdown-body" lang={event.contentLocale}><Content /></div>}
+  <p class="event-page-back"><Link href={`${localePath(locale)}events/`}>← {t.backToEvents}</Link></p>
+</section>

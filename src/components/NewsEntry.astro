@@ -1,16 +1,25 @@
 ---
-import { render, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Link from './Link.astro';
 import { ui } from '../i18n/ui';
-interface Props { entry: CollectionEntry<'news'> }
-const { entry } = Astro.props;
-const { image, locale, date, draft, title } = entry.data;
-const { Content } = await render(entry);
+import type { Locale } from '../config/site';
+import { translationGroup } from '../lib/translations';
+import { newsPath } from '../lib/news-content';
+interface Props { entry: CollectionEntry<'news'>; locale: Locale; headingLevel?: 2 | 3 }
+const { entry, locale, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const { image, imageAlt, imageCaption, description, locale: contentLocale, date, draft, title } = entry.data;
 const dateLabel = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
-// The folder is the shared identity; language filenames do not alter section anchors.
-const slug = entry.id.slice(0, entry.id.lastIndexOf('/'));
+const slug = translationGroup(entry.id);
+const href = newsPath(entry.id, locale);
 ---
 <article class:list={['news-entry', image ? `news-image-${image.placement}` : 'news-text-only']} id={`news-${slug}`}>
   <header><time datetime={date}>{dateLabel}</time>{draft && <small> · {ui[locale].preview}</small>}</header>
-  <h3>{title}</h3>
-  <div class="news-body markdown-body"><Content /></div>
+  <Heading lang={contentLocale}><Link href={href}>{title}</Link></Heading>
+  <div class="news-body" lang={contentLocale}>
+    {image?.placement === 'thumbnail' && <figure class="news-figure"><Link href={href}><img class:list={{ 'pixel-art': image.pixelated }} src={image.src} alt={imageAlt ?? title} width={image.width} height={image.height} loading="lazy" /></Link>{imageCaption && <figcaption>{imageCaption}</figcaption>}</figure>}
+    {description && <p>{description}</p>}
+    {image?.placement === 'wide' && <figure class="news-figure"><Link href={href}><img class:list={{ 'pixel-art': image.pixelated }} src={image.src} alt={imageAlt ?? title} width={image.width} height={image.height} loading="lazy" /></Link>{imageCaption && <figcaption>{imageCaption}</figcaption>}</figure>}
+    <p class="news-more"><Link class="raised-link" href={href}>{ui[locale].more}</Link></p>
+  </div>
 </article>

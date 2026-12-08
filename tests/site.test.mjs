@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access, readdir } from 'node:fs/promises';
 import { readMarkdown } from './helpers/markdown.mjs';
+import { selectTranslatedEntries } from '../src/lib/translations.ts';
 import { site, locales, localePath } from '../src/config/site.ts';
 
 // Run after `npm run build`: these check the actual generated pages.
@@ -61,10 +62,10 @@ test('venue map and directions render when configured, with safe optional fallba
 
 test('news entries render newest first and page fragment links resolve', async () => {
   const files = (await readdir('src/content/news', { recursive: true })).filter(file => file.endsWith('.md'));
-  const entries = await Promise.all(files.map(async file => (await readMarkdown(`src/content/news/${file}`)).data));
+  const entries = await Promise.all(files.map(async file => ({ id: file.slice(0, -3).replaceAll('\\', '/'), data: (await readMarkdown(`src/content/news/${file}`)).data })));
   for (const locale of locales) {
     const html = await readFile(`dist${localePath(locale)}index.html`, 'utf8');
-    const expectedDates = entries.filter(entry => entry.locale === locale && !entry.draft).map(entry => entry.date).sort().reverse().slice(0, 3);
+    const expectedDates = selectTranslatedEntries(entries, locale, false).map(entry => entry.data.date).sort().reverse().slice(0, 3);
     const articles = [...html.matchAll(/<article\b[^>]*class="[^"]*news-entry[^"]*"[^>]*>[\s\S]*?<\/article>/g)];
     const actualDates = articles.map(([article]) => article.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1]);
     assert.deepEqual(actualDates, expectedDates);

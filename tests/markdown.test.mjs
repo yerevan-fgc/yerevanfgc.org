@@ -45,7 +45,9 @@ test('translated Markdown entries retain shared news identities and page JSON co
     const page = JSON.parse(await readFile(`src/content/pages/${locale}.json`, 'utf8'));
     assert.ok(!Object.keys(page).some(key => key.startsWith('intro')));
     for (const group of groups) {
-      const news = await readMarkdown(`src/content/news/${group.name}/${locale}.md`);
+      let news;
+      try { news = await readMarkdown(`src/content/news/${group.name}/${locale}.md`); }
+      catch (error) { if (locale !== 'en' && error.code === 'ENOENT') continue; throw error; }
       assert.equal(news.data.locale, locale);
       assert.ok(news.body.length && news.data.title);
     }

@@ -1,0 +1,18 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Link from './Link.astro';
+import { ui } from '../i18n/ui';
+import { localePath, type Locale } from '../config/site';
+interface Props { entry: CollectionEntry<'news'>; locale: Locale }
+const { entry, locale } = Astro.props;
+const t = ui[locale];
+const { title, date, draft, locale: contentLocale } = entry.data;
+const { Content } = await render(entry);
+const dateLabel = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
+---
+<section class="news-page">
+  <h1 lang={contentLocale}>{title}</h1>
+  <p class="news-page-dateline"><time datetime={date}>{dateLabel}</time>{draft && <small> · {t.preview}</small>}</p>
+  <div class:list={['news-page-body', 'markdown-body', entry.data.image ? `news-image-${entry.data.image.placement}` : 'news-text-only']} lang={contentLocale}><Content /></div>
+  <p class="news-page-back"><Link href={`${localePath(locale)}news/`}>← {t.backToNews}</Link></p>
+</section>

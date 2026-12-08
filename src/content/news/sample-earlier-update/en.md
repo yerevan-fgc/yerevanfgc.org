@@ -11,6 +11,7 @@ image:
   pixelated: false
 imageAlt: "Lorem ipsum."
 imageCaption: "Lorem ipsum dolor sit amet."
+description: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
 ---
 
 Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.

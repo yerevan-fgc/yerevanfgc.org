@@ -7,9 +7,9 @@ import { ui } from '../i18n/ui';
 import '../styles/global.css';
 import { backgroundStorageKey } from '../lib/backgrounds';
 import { palettes, defaultPalette, paletteStorageKey } from '../config/palettes';
-interface Props { locale: Locale; title: string; description: string; eventSchema?: Record<string, unknown>; pagePath?: string }
-const { locale, title, description, eventSchema, pagePath = '' } = Astro.props;
-const published = site.published[locale];
+interface Props { locale: Locale; title: string; description: string; eventSchema?: Record<string, unknown>; pagePath?: string; indexable?: boolean }
+const { locale, title, description, eventSchema, pagePath = '', indexable = true } = Astro.props;
+const published = site.published[locale] && indexable;
 const paletteTokens = Object.fromEntries(Object.entries(palettes).map(([id, palette]) => [id, palette.tokens]));
 const defaultColors = Object.entries(palettes[defaultPalette].tokens).map(([key, value]) => `${key}: ${value}`).join(';');
 const twitterUsername = site.twitterUrl ? new URL(site.twitterUrl).pathname.split('/').filter(Boolean)[0] : undefined;

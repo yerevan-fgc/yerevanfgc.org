@@ -1,0 +1,9 @@
+---
+import CommunityPage from '../../components/CommunityPage.astro';
+import { getNews } from '../../lib/news-content';
+import { translationGroup } from '../../lib/translations';
+export async function getStaticPaths() {
+  return (await getNews('en')).map(entry => ({ params: { update: translationGroup(entry.id) }, props: { entry } }));
+}
+---
+<CommunityPage locale="en" view="update" newsDetail={Astro.props.entry} />

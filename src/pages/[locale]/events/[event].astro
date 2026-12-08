@@ -1,0 +1,11 @@
+---
+import { getEvents } from '../../../lib/event-content';
+import CommunityPage from '../../../components/CommunityPage.astro';
+import type { Locale } from '../../../config/site';
+export async function getStaticPaths() {
+  return (await Promise.all((['hy', 'ru'] as Locale[]).map(async locale =>
+    (await getEvents(locale)).map(event => ({ params: { locale, event: event.id }, props: { locale, event } })),
+  ))).flat();
+}
+---
+<CommunityPage locale={Astro.props.locale} view="event" eventDetail={Astro.props.event} />

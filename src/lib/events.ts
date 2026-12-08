@@ -67,3 +67,8 @@ export function groupEvents<T extends { id: string; data: EventTiming }>(
     past: dated.filter(item => item.end <= now.getTime()).sort((a, b) => chronological(b, a)).map(item => item.entry),
   };
 }
+
+/** The sidebar may use a short hook; all other event views use description. */
+export function eventWidgetText(text: { tagline?: string; description?: string } | undefined) {
+  return text?.tagline?.trim() || text?.description?.trim();
+}

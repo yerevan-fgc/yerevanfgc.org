@@ -1,0 +1,13 @@
+---
+import { getNews } from '../lib/news-content';
+import NewsEntry from './NewsEntry.astro';
+import { ui } from '../i18n/ui';
+import type { Locale } from '../config/site';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const entries = await getNews(locale);
+---
+<section class="news-archive">
+  <h1>{ui[locale].news}</h1>
+  {entries.length ? entries.map(entry => <NewsEntry entry={entry} locale={locale} headingLevel={2} />) : <p>{ui[locale].noNews}</p>}
+</section>

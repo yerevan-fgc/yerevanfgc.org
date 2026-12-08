@@ -1,0 +1,12 @@
+---
+import CommunityPage from '../../../components/CommunityPage.astro';
+import { getNews } from '../../../lib/news-content';
+import { translationGroup } from '../../../lib/translations';
+import type { Locale } from '../../../config/site';
+export async function getStaticPaths() {
+  return (await Promise.all((['hy', 'ru'] as Locale[]).map(async locale =>
+    (await getNews(locale)).map(entry => ({ params: { locale, update: translationGroup(entry.id) }, props: { locale, entry } })),
+  ))).flat();
+}
+---
+<CommunityPage locale={Astro.props.locale} view="update" newsDetail={Astro.props.entry} />

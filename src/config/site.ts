@@ -6,7 +6,11 @@ export const localePath = (locale: Locale) =>
 // Public configuration only. Do not put secrets in this file.
 export const site = {
   name: "Yerevan FGC",
-  logo: { src: "/ui/yerevan-fgc.png", width: 858, height: 84 } as { src: string; width: number; height: number } | null,
+  logo: { src: "/ui/yerevan-fgc.png", width: 858, height: 84 } as {
+    src: string;
+    width: number;
+    height: number;
+  } | null,
   url: "https://yerevanfgc.org",
   timezone: "Asia/Yerevan",
   twitterUrl: "https://x.com/YerevanFGC",
@@ -23,10 +27,6 @@ export const site = {
       "https://www.google.com/maps/dir/?api=1&destination=Game+Hub+Club%2C+Yerevan&destination_place_id=ChIJA-6ZipC9akARhVjXpZhZWK4" as
         string | null,
   },
-  analytics: { enabled: false, measurementId: null as string | null },
-  // Turn on only after real copy and metadata have been reviewed.
-  published: { en: true, hy: true, ru: true } satisfies Record<
-    Locale,
-    boolean
-  >,
+  analytics: { enabled: false, measurementId: "G-1XQS7C68B9" },
+  published: { en: true, hy: true, ru: true } satisfies Record<Locale, boolean>,
 };
