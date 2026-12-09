@@ -12,7 +12,16 @@ const backgrounds = (await getCollection('backgrounds')).sort((a, b) =>
 <section class="stage-select" aria-labelledby="stage-heading" data-stage-select data-default={site.defaultBackground}>
   <h2 id="stage-heading">{ui[locale].stageSelect}</h2>
   <ul class="stage-backgrounds">{backgrounds.map(({ data }) => <li><button class="stage-choice" type="button" data-background={data.link} aria-pressed={data.link === site.defaultBackground}>{data.name}</button></li>)}</ul>
-  <ul class="stage-palettes">{Object.entries(palettes).map(([id, palette]) => <li><button class="stage-choice" type="button" data-palette={id} aria-pressed={id === defaultPalette}>{palette.name}</button></li>)}</ul>
+  <ul class="stage-palettes">
+    {Object.entries(palettes).map(([id, { name, tokens }]) => (
+      <li>
+        <button class="stage-choice" type="button" data-palette={id} aria-pressed={id === defaultPalette}
+          style={{ '--swatch-light': tokens['--accent-bright'], '--swatch-dark': tokens['--accent'] }}>
+          {name}
+        </button>
+      </li>
+    ))}
+  </ul>
 </section>
 <script>
   import { backgroundStorageKey, resolveBackground } from '../lib/backgrounds';
