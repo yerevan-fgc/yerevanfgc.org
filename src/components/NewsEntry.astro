@@ -20,6 +20,6 @@ const href = newsPath(entry.id, locale);
     {image?.placement === 'thumbnail' && <figure class="news-figure"><Link href={href}><img class:list={{ 'pixel-art': image.pixelated }} src={image.src} alt={imageAlt ?? title} width={image.width} height={image.height} loading="lazy" /></Link>{imageCaption && <figcaption>{imageCaption}</figcaption>}</figure>}
     {description && <p>{description}</p>}
     {image?.placement === 'wide' && <figure class="news-figure"><Link href={href}><img class:list={{ 'pixel-art': image.pixelated }} src={image.src} alt={imageAlt ?? title} width={image.width} height={image.height} loading="lazy" /></Link>{imageCaption && <figcaption>{imageCaption}</figcaption>}</figure>}
-    <p class="news-more"><Link class="raised-link" href={href}>{ui[locale].more}</Link></p>
+    <p class="news-more"><Link class="more-link" href={href}>{ui[locale].more}</Link></p>
   </div>
 </article>

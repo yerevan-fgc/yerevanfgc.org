@@ -13,7 +13,7 @@ const preview = eventWidgetText(text);
 const showDetails = published || (!!event?.data.draft && !site.published[locale]);
 ---
 <section class="event-notice" id="next-event" aria-labelledby="event-heading">
-  <h2 id="event-heading">{t.nextEvent}</h2>
+  <h2 id="event-heading"><span>{t.nextEvent}</span></h2>
   <div class="event-details">
     <h3 class="event-title">{event ? <Link href={eventPath(event.id, locale)}>{text?.title}</Link> : t.pending}</h3>
     {showDetails && event?.data.poster && <Link class="event-poster-link" href={eventPath(event.id, locale)}><img class="event-poster" src={event.data.poster} alt={text?.title} width={event.data.posterSize?.width} height={event.data.posterSize?.height} /></Link>}
@@ -22,7 +22,7 @@ const showDetails = published || (!!event?.data.draft && !site.published[locale]
       <div><dt>{t.date}</dt><dd>{showDetails && event?.data.date ? <><time datetime={event.data.date}>{formatEventDate(event.data.date, locale)}</time>{event.data.time && <span class="event-time">{event.data.time}</span>}</> : '—'}</dd></div>
       <div><dt>{t.place}</dt><dd>{[site.venue?.name, site.venue?.address].filter(Boolean).join(' · ') || '—'}</dd></div>
     </dl>
-    {event && <Link class="raised-link event-more" href={eventPath(event.id, locale)}>{t.more}</Link>}
+    {event && <Link class="more-link event-more" href={eventPath(event.id, locale)}>{t.more}</Link>}
   </div>
   {site.discordUrl && <div class="event-bottom">
     {site.discordUrl && <Link class="event-link" href={site.discordUrl}>{t.discord}</Link>}

@@ -15,7 +15,7 @@ const status = data.eventStatus === 'EventScheduled' ? undefined : ({ EventCance
 if (data.venueId !== site.venue.id) throw new Error(`Unknown venue "${data.venueId}" in event "${event.id}".`);
 ---
 <section class="event-page">
-  <h1 lang={event.titleLocale}>{data.title}</h1>
+  <h1 class="section-banner" lang={event.titleLocale}><span>{data.title}</span></h1>
   {data.draft && <p class="event-list-status">{t.preview}</p>}
   {status && <p class="event-page-status"><strong>{status}</strong></p>}
   <div class:list={['event-page-overview', { 'has-poster': !!data.poster }]}>

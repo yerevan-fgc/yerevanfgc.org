@@ -17,7 +17,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat(locale === 'en' ? '
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(`${date}T12:00:00Z`));
 ---
-<section class="events-introduction"><h1>{t.events}</h1></section>
+<section class="events-introduction"><h1 class="section-banner"><span>{t.events}</span></h1></section>
 {groups.map(group => <section class="events-group" aria-labelledby={group.id}>
   <h2 id={group.id}>{group.title}</h2>
   {group.entries.length ? <ol class="event-list">{group.entries.map(({ id, data, contentEntry }) => {
@@ -32,7 +32,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat(locale === 'en' ? '
         <p class="event-list-facts">{data.time} · {site.venue.name}</p>
         {text.description && <p>{text.description}</p>}
         {data.announcementUrl && <p><Link href={data.announcementUrl}>{t.announcement}</Link></p>}
-        {contentEntry.body?.trim() && <p class="event-list-more"><Link class="raised-link" href={eventPath(id, locale)}>{t.more}</Link></p>}
+        {contentEntry.body?.trim() && <p class="event-list-more"><Link class="more-link" href={eventPath(id, locale)}>{t.more}</Link></p>}
       </div>
         {data.poster && <Link class="event-list-poster" href={eventPath(id, locale)}><img src={data.poster} alt={text.title} width={data.posterSize?.width} height={data.posterSize?.height} loading="lazy" /></Link>}
     </li>;

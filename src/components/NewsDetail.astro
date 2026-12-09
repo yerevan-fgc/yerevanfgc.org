@@ -11,7 +11,7 @@ const { Content } = await render(entry);
 const dateLabel = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 ---
 <section class="news-page">
-  <h1 lang={contentLocale}>{title}</h1>
+  <h1 class="section-banner" lang={contentLocale}><span>{title}</span></h1>
   <p class="news-page-dateline"><time datetime={date}>{dateLabel}</time>{draft && <small> · {t.preview}</small>}</p>
   <div class:list={['news-page-body', 'markdown-body', entry.data.image ? `news-image-${entry.data.image.placement}` : 'news-text-only']} lang={contentLocale}><Content /></div>
   <p class="news-page-back"><Link href={`${localePath(locale)}news/`}>← {t.backToNews}</Link></p>

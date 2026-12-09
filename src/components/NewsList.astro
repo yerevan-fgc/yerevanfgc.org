@@ -8,6 +8,6 @@ const { locale } = Astro.props;
 const entries = await getNews(locale);
 ---
 <section class="news-archive">
-  <h1>{ui[locale].news}</h1>
+  <h1 class="section-banner"><span>{ui[locale].news}</span></h1>
   {entries.length ? entries.map(entry => <NewsEntry entry={entry} locale={locale} headingLevel={2} />) : <p>{ui[locale].noNews}</p>}
 </section>

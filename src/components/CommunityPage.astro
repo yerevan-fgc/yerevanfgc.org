@@ -75,20 +75,20 @@ const eventSchema = eventDetail ? eventStructuredData(eventDetail, locale) : und
       <main id="main" class="main-column" tabindex="-1">
         {newsDetail ? <NewsDetail entry={newsDetail} locale={locale} /> : view === 'news' ? <NewsList locale={locale} /> : eventDetail ? <EventDetail event={eventDetail} locale={locale} /> : view === 'events' ? <EventList locale={locale} /> : <>
         <section class="introduction" id="about" aria-labelledby="intro-heading">
-          <h1 id="intro-heading">{t.about}</h1>
+          <h1 class="section-banner" id="intro-heading"><span>{t.about}</span></h1>
           <div class="markdown-body"><AboutContent /></div>
         </section>
         {news.length > 0 && <section class="news-section" id="news" aria-labelledby="news-heading">
-          <h2 id="news-heading">{t.news}</h2>
+          <h2 class="section-banner" id="news-heading"><span>{t.news}</span></h2>
           {news.map(entry => <NewsEntry entry={entry} locale={locale} />)}
           <p class="news-archive-link"><Link href={localePath(locale) + 'news/'}>{t.allNews} →</Link></p>
         </section>}
         <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-          <h2 id="faq-heading">{t.faq}</h2>
+          <h2 class="section-banner" id="faq-heading"><span>{t.faq}</span></h2>
           {copy.faq.map(item => <div class="faq-item" id={`faq-${item.id}`}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
         </section>
         <section class="location-section" id="location" aria-labelledby="location-heading">
-          <h2 id="location-heading">{t.location}</h2>
+          <h2 class="section-banner" id="location-heading"><span>{t.location}</span></h2>
           <p>{site.venue.name ?? t.pending}</p>
           {site.venue.address && <address>{site.venue.address}</address>}
           {site.venue.directionsUrl && <p><Link href={site.venue.directionsUrl}>{t.directions}</Link></p>}

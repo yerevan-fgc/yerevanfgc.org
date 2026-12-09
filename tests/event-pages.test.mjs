@@ -57,7 +57,7 @@ test('event detail pages preserve facts, have stable links, localized navigation
   }
   for (const locale of locales) {
     const home = await readFile(`dist${localePath(locale)}index.html`, 'utf8');
-    const more = home.match(/<a\b[^>]*class="raised-link event-more"[^>]*>/)?.[0];
+    const more = home.match(/<a\b[^>]*class="more-link event-more"[^>]*>/)?.[0];
     assert.ok(more?.includes(`href="${localePath(locale)}events/`));
     assert.ok(!more.includes('target='));
     const href = more.match(/href="([^"]+)"/)[1];
