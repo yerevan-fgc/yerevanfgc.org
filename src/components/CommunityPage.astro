@@ -31,6 +31,7 @@ const { Content: AboutContent } = await render(about);
 const event = resolveFeatured(await getEvents(locale), site.venue.id, site.timezone);
 const games = (await getCollection('games')).sort((a,b) => a.data.order - b.data.order);
 const news = (await getNews(locale)).slice(0, 3);
+const latestNews = news.find(entry => !entry.data.draft) ?? news[0];
 const community = await getEntry('community', 'home');
 // Omit links to the news section when there are no published entries.
 const badges = community?.data.badges.filter(link => link.href !== '#news' || news.length > 0) ?? [];
@@ -80,12 +81,19 @@ const eventSchema = eventDetail ? eventStructuredData(eventDetail, locale) : und
         </section>
         {news.length > 0 && <section class="news-section" id="news" aria-labelledby="news-heading">
           <h2 class="section-banner" id="news-heading"><span>{t.news}</span></h2>
-          {news.map(entry => <NewsEntry entry={entry} locale={locale} />)}
+          {news.map(entry => <NewsEntry entry={entry} locale={locale} showNewSticker={entry === latestNews} />)}
           <p class="news-archive-link"><Link href={localePath(locale) + 'news/'}>{t.allNews} →</Link></p>
         </section>}
         <section class="faq-section" id="faq" aria-labelledby="faq-heading">
           <h2 class="section-banner" id="faq-heading"><span>{t.faq}</span></h2>
-          {copy.faq.map(item => <div class="faq-item" id={`faq-${item.id}`}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
+          {copy.faq.map(item => (
+            <div class="faq-item" id={`faq-${item.id}`}>
+              <span class="faq-label-question" aria-hidden="true">Q:</span>
+              <h3>{item.question}</h3>
+              <span class="faq-label-answer" aria-hidden="true">A:</span>
+              <p>{item.answer}</p>
+            </div>
+          ))}
         </section>
         <section class="location-section" id="location" aria-labelledby="location-heading">
           <h2 class="section-banner" id="location-heading"><span>{t.location}</span></h2>

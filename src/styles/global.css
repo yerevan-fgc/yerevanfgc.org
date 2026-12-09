@@ -445,6 +445,22 @@ section {
 .news-entry small {
   font-size: inherit;
 }
+.news-new-sticker:not([hidden]) {
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(-1px);
+  margin-inline-start: 4px;
+  padding: 2px 5px;
+  background: linear-gradient(180deg,
+    #ffd34d 0% 33%,
+    #ffb21c 33% 66%,
+    #ff9414 66% 100%
+  );
+  color: #211305;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+}
 .news-figure {
   margin: 5px 0;
 }
@@ -526,15 +542,34 @@ img.pixel-art {
     10px 0 var(--rule);
 }
 .faq-item {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  align-items: baseline;
+  gap: 5px 10px;
   margin-top: 14px;
   scroll-margin-top: 10px;
 }
-.faq-item h3 {
-  margin-bottom: 5px;
-  color: var(--ink);
-  font-size: 18px;
+.faq-label-answer {
+  color: var(--muted);
 }
-.faq-item p {
+.faq-label-answer,
+.faq-label-question {
+  font-weight: 700;
+}
+.faq-label-question {
+  color: var(--accent-bright);
+}
+.faq-item h3 {
+  color: var(--ink);
+}
+.faq-item h3,
+.faq-label-question {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 1.4;
+}
+.faq-item p,
+.faq-label-answer {
   font-size: 17px;
 }
 .location-section > p,
@@ -932,7 +967,8 @@ address {
     display: none;
   }
   .main-column p,
-  .faq-item p {
+  .faq-item p,
+  .faq-label-answer {
     font-size: 18px;
   }
   .main-column .inline-links {
@@ -1038,7 +1074,9 @@ address {
 }
 .event-page-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
 .event-page-overview.has-poster { grid-template-columns: minmax(0, 1fr) 160px; }
-.event-page-description { margin: 0 0 12px; font-size: 17px; }
+.event-list-copy .event-list-description,
+.event-page-description { font-size: 17px; }
+.event-page-description { margin: 0 0 12px; }
 .event-page-poster { display: block; }
 .event-page-poster img { display: block; width: 100%; height: auto; }
 .event-page-links { margin-top: 6px; font-size: 14px; }

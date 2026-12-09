@@ -30,7 +30,7 @@ const formatDate = (date: string) => new Intl.DateTimeFormat(locale === 'en' ? '
         {data.draft && <small class="event-list-status">{t.preview}</small>}
         {status && <strong class="event-list-status">{status}</strong>}
         <p class="event-list-facts">{data.time} · {site.venue.name}</p>
-        {text.description && <p>{text.description}</p>}
+        {text.description && <p class="event-list-description">{text.description}</p>}
         {data.announcementUrl && <p><Link href={data.announcementUrl}>{t.announcement}</Link></p>}
         {contentEntry.body?.trim() && <p class="event-list-more"><Link class="more-link" href={eventPath(id, locale)}>{t.more}</Link></p>}
       </div>
