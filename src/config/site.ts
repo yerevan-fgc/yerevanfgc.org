@@ -27,6 +27,6 @@ export const site = {
       "https://www.google.com/maps/dir/?api=1&destination=Game+Hub+Club%2C+Yerevan&destination_place_id=ChIJA-6ZipC9akARhVjXpZhZWK4" as
         string | null,
   },
-  analytics: { enabled: false, measurementId: "G-1XQS7C68B9" },
+  analytics: { enabled: true, measurementId: "G-1XQS7C68B9" },
   published: { en: true, hy: true, ru: true } satisfies Record<Locale, boolean>,
 };
