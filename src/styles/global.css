@@ -640,7 +640,14 @@ address {
 }
 .event-summary .event-date { flex: 0 0 auto; }
 .event-summary .event-date-day { font-size: 34px; }
-.event-summary-facts { min-width: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.event-summary-facts {
+  min-width: 0;
+  max-inline-size: max(8.5rem, 58%);
+  margin-inline-start: auto;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
 .event-summary-facts > * { display: block; }
 .event-summary-facts > strong { font-size: 17px; }
 .event-summary-address { color: var(--muted); font-size: 14px; }
