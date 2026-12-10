@@ -1,0 +1,26 @@
+---
+import type { Locale } from '../config/site';
+
+interface Props {
+  date: string;
+  locale: Locale;
+  compactOnMobile?: boolean;
+}
+
+const { date, locale, compactOnMobile = false } = Astro.props;
+const parts = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).formatToParts(new Date(`${date}T12:00:00Z`));
+const day = parts.find(part => part.type === 'day')?.value;
+const monthAndYear = parts.filter(part => part.type === 'month' || part.type === 'year').map(part => part.value).join(' ');
+---
+<time datetime={date} class:list={['event-date', { 'event-date-responsive': compactOnMobile }]}>
+  <span class="event-date-full">{parts.map(part => part.value).join('')}</span>
+  <span class="event-date-rail" aria-hidden="true">
+    <span class="event-date-day">{day}</span>
+    <span class="event-date-month">{monthAndYear}</span>
+  </span>
+</time>

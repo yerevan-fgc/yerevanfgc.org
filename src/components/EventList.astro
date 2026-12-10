@@ -1,5 +1,6 @@
 ---
 import { getEvents, eventPath } from '../lib/event-content';
+import EventDate from './EventDate.astro';
 import Link from './Link.astro';
 import { site, type Locale } from '../config/site';
 import { ui } from '../i18n/ui';
@@ -13,9 +14,6 @@ const groups = [
   { id: 'past-events', title: t.pastEvents, entries: past, empty: t.noPastEvents },
 ];
 const statuses = { EventCancelled: t.cancelled, EventPostponed: t.postponed, EventRescheduled: t.rescheduled };
-const dateFormatter = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, {
-  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-});
 ---
 <section class="events-introduction"><h1 class="section-banner"><span>{t.events}</span></h1></section>
 {groups.map(group => <section class="events-group" aria-labelledby={group.id}>
@@ -23,17 +21,8 @@ const dateFormatter = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale
   {group.entries.length ? <ol class="event-list">{group.entries.map(({ id, data, contentEntry }) => {
     const text = data;
     const status = data.eventStatus === 'EventScheduled' ? undefined : statuses[data.eventStatus];
-    const dateParts = dateFormatter.formatToParts(new Date(`${data.date}T12:00:00Z`));
-    const day = dateParts.find(part => part.type === 'day')?.value;
-    const monthAndYear = dateParts.filter(part => part.type === 'month' || part.type === 'year').map(part => part.value).join(' ');
     return <li class:list={['event-list-entry', { 'has-poster': !!data.poster }]} id={`event-${id}`}>
-      <time datetime={data.date!}>
-        <span class="event-list-date-full">{dateParts.map(part => part.value).join('')}</span>
-        <span class="event-list-date-rail" aria-hidden="true">
-          <span class="event-list-day">{day}</span>
-          <span class="event-list-month">{monthAndYear}</span>
-        </span>
-      </time>
+      <EventDate date={data.date!} locale={locale} compactOnMobile />
       <div class="event-list-copy">
         <h3><Link href={eventPath(id, locale)}>{text.title}</Link></h3>
         {data.draft && <small class="event-list-status">{t.preview}</small>}

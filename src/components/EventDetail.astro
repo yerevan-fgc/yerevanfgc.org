@@ -1,8 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Link from './Link.astro';
+import EventDate from './EventDate.astro';
 import type { EventEntry } from '../lib/event-content';
-import { formatEventDate } from '../lib/events';
 import { site, localePath, type Locale } from '../config/site';
 import { ui } from '../i18n/ui';
 interface Props { event: EventEntry; locale: Locale }
@@ -20,13 +20,18 @@ if (data.venueId !== site.venue.id) throw new Error(`Unknown venue "${data.venue
   {status && <p class="event-page-status"><strong>{status}</strong></p>}
   <div class:list={['event-page-overview', { 'has-poster': !!data.poster }]}>
     <div>
+      <div class="event-page-notice">
+        {data.date && <EventDate date={data.date} locale={locale} />}
+        <div class="event-page-facts">
+          {data.time && <p class="event-page-time">{data.time}</p>}
+          {(site.venue.name || site.venue.address) && <address>
+            {site.venue.name && <strong class="event-page-venue">{site.venue.name}</strong>}
+            {site.venue.address && <span>{site.venue.address}</span>}
+          </address>}
+          {data.announcementUrl && <p class="event-page-links"><Link href={data.announcementUrl}>{t.announcement}</Link></p>}
+        </div>
+      </div>
       {data.description && <p class="event-page-description" lang={event.descriptionLocale}>{data.description}</p>}
-      <dl class="event-facts">
-        <div><dt>{t.date}</dt><dd>{data.date ? <time datetime={data.date}>{formatEventDate(data.date, locale)} {data.date.slice(0, 4)}</time> : '—'}{data.time && <span class="event-time">{data.time}</span>}</dd></div>
-        <div><dt>{t.place}</dt><dd>{[site.venue.name, site.venue.address].filter(Boolean).join(' · ') || '—'}</dd></div>
-      </dl>
-      {site.venue.directionsUrl && <p class="event-page-links"><Link href={site.venue.directionsUrl}>{t.directions}</Link></p>}
-      {data.announcementUrl && <p class="event-page-links"><Link href={data.announcementUrl}>{t.announcement}</Link></p>}
     </div>
     {data.poster && <Link class="event-page-poster" href={data.poster}><img src={data.poster} alt={data.title} width={data.posterSize?.width} height={data.posterSize?.height} /></Link>}
   </div>
