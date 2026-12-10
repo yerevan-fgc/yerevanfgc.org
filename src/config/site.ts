@@ -14,6 +14,7 @@ export const site = {
   url: "https://yerevanfgc.org",
   timezone: "Asia/Yerevan",
   twitterUrl: "https://x.com/YerevanFGC",
+  challongeUrl: "https://challonge.com/communities/yerevanfgc",
   discordUrl: null as string | null,
   defaultBackground: "/backgrounds/garou.webp",
   venue: {

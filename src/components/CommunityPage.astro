@@ -67,8 +67,10 @@ const eventSchema = eventDetail ? eventStructuredData(eventDetail, locale) : und
         </nav>
         <section class="community-links" aria-labelledby="updates-heading">
           <h2 id="updates-heading">{t.updates}</h2>
-          {site.twitterUrl ? <p><Link class="social-link" href={site.twitterUrl}><img src="/ui/twitter.png" alt="" width="512" height="512" /><span>{t.twitter}</span></Link></p> : <p class="pending-label">{t.pending}</p>}
+          {site.twitterUrl && <p><Link class="social-link" href={site.twitterUrl}><img src="/ui/twitter.png" alt="" width="128" height="128" /><span>Twitter</span></Link></p>}
+          {site.challongeUrl && <p><Link class="social-link" href={site.challongeUrl}><img src="/ui/challonge.png" alt="" width="128" height="128" /><span>Challonge</span></Link></p>}
           {site.discordUrl && <p><Link href={site.discordUrl}>{t.discord}</Link></p>}
+          {!site.twitterUrl && !site.challongeUrl && !site.discordUrl && <p class="pending-label">{t.pending}</p>}
         </section>
         <StageSelect locale={locale} />
       </aside>
