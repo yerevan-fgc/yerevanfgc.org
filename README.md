@@ -122,7 +122,7 @@ Copy an existing entry to add:
 
 - **Games:** [src/content/games](src/content/games) — names, logos, order, links and vertical offsets.
 - **Stages:** [src/content/backgrounds](src/content/backgrounds) — names and images under `public/backgrounds/`.
-- **Weekly GIFs:** [src/content/gifs](src/content/gifs) — filename, alt text and source; assets under `public/gif/`.
+- **Weekly GIFs:** [src/content/gifs](src/content/gifs) — filename, alt text and source. Use animated WebP assets under `public/gif/`.
 - **Footer badges:** [src/content/community/home.json](src/content/community/home.json) — labels and links.
 - **Venue, maps and socials:** [src/config/site.ts](src/config/site.ts).
 

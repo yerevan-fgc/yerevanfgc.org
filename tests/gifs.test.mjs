@@ -47,9 +47,9 @@ test('weeks switch at Monday midnight in Yerevan, including year boundaries', ()
   assert.equal(gifWeekKey(new Date('2026-11-15T20:00:00Z'), 'UTC'), '2026-11-09');
 });
 
-test('every supplied character GIF has valid content, readable alt text and real dimensions; the banner is excluded', async () => {
+test('every weekly animation has valid content, readable alt text and real dimensions; the banner is excluded', async () => {
   const records = await entries();
-  const files = (await readdir('public/gif')).filter(name => /\.gif$/i.test(name) && name !== 'tfg.gif');
+  const files = (await readdir('public/gif')).filter(name => /\.(gif|webp)$/i.test(name) && name !== 'tfg.gif');
   assert.deepEqual(records.map(gif => gif.file).sort(), files.map(file => `/gif/${file}`).sort());
   for (const gif of records) {
     assert.equal(gifSchema.safeParse(gif).success, true);
@@ -65,14 +65,16 @@ test('GIF content rejects missing names, script URLs and paths outside the GIF d
   const [gif] = await entries();
   assert.equal(gifSchema.safeParse({ ...gif, name: '' }).success, false);
   assert.equal(gifSchema.safeParse({ ...gif, source: 'javascript:alert(1)' }).success, false);
-  assert.equal(gifSchema.safeParse({ ...gif, file: '/gif/../../secret.gif' }).success, false);
-  await assert.rejects(gifDimensions('/other/file.gif'), /Invalid GIF path/);
+  assert.equal(gifSchema.safeParse({ ...gif, file: '/gif/../../secret.webp' }).success, false);
+  await assert.rejects(gifDimensions('/other/file.gif'), /Invalid animation path/);
 });
 
 test('rendered attribution follows the GIF and links its provider banner', async () => {
   for (const path of ['dist/index.html', 'dist/hy/index.html', 'dist/ru/index.html']) {
     const html = await readFile(path, 'utf8');
-    assert.ok(html.indexOf('data-selected-gif') < html.indexOf('class="gif-credit"'));
+    const stage = html.match(/<div class="gif-stage" data-gif-stage[^>]*>([\s\S]*?)<\/div>/);
+    assert.ok(stage && stage.index < html.indexOf('class="gif-credit"'));
+    assert.doesNotMatch(stage[1], /<img\b/, 'Initial HTML must not fetch an animation before the weekly pick');
     assert.ok(html.indexOf('class="gif-credit"') < html.indexOf('data-gif-source'));
     assert.match(html, /data-gif-source(?:="[^"]*")?[^>]*href="https:\/\/www\.fightersgeneration\.com"[^>]*><img src="\/gif\/tfg.gif"/);
     assert.match(html, /data-gif-motion hidden/);

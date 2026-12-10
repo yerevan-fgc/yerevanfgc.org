@@ -34,7 +34,7 @@ export const communitySchema = z.object({
 });
 
 export const gifSchema = z.object({
-  file: z.string().regex(/^\/gif\/[^/]+\.gif$/i, 'Use a GIF file path under /gif/.'),
+  file: z.string().regex(/^\/gif\/[^/]+\.webp$/i, 'Use an animated WebP file path under /gif/.'),
   name: z.string().min(1),
   source: z.url({ protocol: /^https?$/ }),
 });
