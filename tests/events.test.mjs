@@ -65,10 +65,10 @@ test('event schema validates date and 24-hour ranges, normalizing dash variants'
   assert.equal(eventSchema.safeParse({ ...data, draft: true, date: null, time: null }).success, true);
 });
 
-test('next-event copy prefers a tagline and otherwise falls back to description', () => {
+test('next-event copy uses only a nonblank tagline', () => {
   assert.equal(eventWidgetText({ tagline: 'Short hook', description: 'Longer preview' }), 'Short hook');
   for (const tagline of [undefined, '', '   ']) {
-    assert.equal(eventWidgetText({ tagline, description: 'Longer preview' }), 'Longer preview');
+    assert.equal(eventWidgetText({ tagline, description: 'Longer preview' }), undefined);
   }
   assert.equal(eventWidgetText({ tagline: 'Short hook' }), 'Short hook');
   assert.equal(eventWidgetText({}), undefined);

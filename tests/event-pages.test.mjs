@@ -70,12 +70,13 @@ test('event detail pages preserve facts, have stable links, localized navigation
       if (translated?.data.draft) translated = undefined;
     }
     const tagline = translated?.data.tagline ?? english.data.tagline;
-    const description = translated?.data.description ?? english.data.description;
-    const preview = tagline?.trim() || description?.trim();
+    const preview = tagline?.trim();
     const widget = home.match(/<section class="event-notice"[\s\S]*?<\/section>/)[0];
     if (preview) {
       const escaped = preview.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-      assert.ok(widget.includes(`>${escaped}</p>`), 'Built next-event widget prefers the tagline');
+      assert.ok(widget.includes(`>${escaped}</p>`), 'Built next-event widget displays the tagline');
+    } else {
+      assert.ok(!widget.includes('<p'), 'Built next-event widget omits copy when the tagline is blank');
     }
     assert.ok(!home.includes('application/ld+json'), 'Event markup belongs to detail pages');
   }

@@ -44,7 +44,7 @@ Lorem ipsum dolor sit amet.
 Settings go between the `---` lines; page content goes below. Keep dates quoted and use 24-hour times.
 
 - **`title`:** event name. **`date` / `time`:** shared by every language. Keep `venueId: main` for the configured venue.
-- **`tagline`:** optional short text for the next-event sidebar only. If absent or blank, the widget uses `description`.
+- **`tagline`:** optional short text for the next-event sidebar only. Leave it out to skip that line.
 - **`description`:** optional short preview for the event list, page introduction and search/social metadata.
 - **Body:** optional longer information, programme or rules, written in [Markdown](https://www.markdownguide.org/basic-syntax/).
 
@@ -168,7 +168,7 @@ Tests inspect `dist/`, so build before testing. `npm run preview` serves the pro
 
 - The nearest upcoming or ongoing published event is featured automatically, falling back to the latest past event. The list shows **More** only when the resolved Markdown body is nonempty.
 - Event drafts may have `date: null` and `time: null`; published events require both. An English event marked `draft: true` is hidden in every language.
-- Event translations inherit missing fields and an empty body from English. An explicit empty description hides it; an empty tagline falls back to the description. A draft translation uses English in production.
+- Event translations inherit missing fields and an empty body from English. An explicitly empty description or tagline hides that text. A draft translation uses English in production.
 
 ### Public configuration and SEO
 

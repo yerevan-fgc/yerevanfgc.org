@@ -68,7 +68,7 @@ export function groupEvents<T extends { id: string; data: EventTiming }>(
   };
 }
 
-/** The sidebar may use a short hook; all other event views use description. */
-export function eventWidgetText(text: { tagline?: string; description?: string } | undefined) {
-  return text?.tagline?.trim() || text?.description?.trim();
+/** The sidebar only shows an explicitly supplied tagline. */
+export function eventWidgetText(text: { tagline?: string } | undefined) {
+  return text?.tagline?.trim() || undefined;
 }

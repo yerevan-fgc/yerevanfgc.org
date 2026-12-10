@@ -625,34 +625,36 @@ address {
 }
 .event-poster-link {
   display: block;
+  width: 100%;
   margin-block: 7px;
 }
 .event-poster {
   width: 100%;
   height: auto;
 }
-.event-facts {
-  margin: 7px 0;
-  font-size: 14px;
+.event-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 7px;
 }
-.event-facts > div {
-  padding-block: 3px;
-  border-top: 1px dotted var(--rule);
+.event-summary .event-date { flex: 0 0 auto; }
+.event-summary .event-date-day { font-size: 34px; }
+.event-summary-facts { min-width: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.event-summary-facts > * { display: block; }
+.event-summary-facts > strong { font-size: 17px; }
+.event-summary-address { color: var(--muted); font-size: 14px; }
+.event-summary-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 8px;
 }
-.event-facts dt {
-  color: var(--muted);
-  font-size: 13px;
-}
-.event-facts dd {
-  margin: 1px 0 0;
-}
-.event-time,
-.timezone {
-  display: block;
-}
-.timezone {
-  color: var(--muted);
-  font-size: 12px;
+.event-summary-footer > * { line-height: 1.5rem; }
+.event-summary-footer p { min-width: 0; overflow-wrap: anywhere; }
+.event-more {
+  grid-column: 2;
+  translate: 0 -1px;
 }
 .event-link {
   display: inline-block;
@@ -982,11 +984,6 @@ address {
     width: 100%;
     margin-top: 0;
   }
-  .event-poster-link {
-    width: 100%;
-    max-width: none;
-    margin-inline: 0;
-  }
   .rail-note {
     display: none;
   }
@@ -1000,11 +997,6 @@ address {
   }
   .news-body > p {
     font-size: 18px;
-  }
-  .event-facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
   }
   .event-link {
     padding-block: 4px;
@@ -1125,12 +1117,6 @@ address {
 /* Event pages remain compact documents; a missing body leaves no empty section. */
 .event-title a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; cursor: pointer; }
 .event-title a:hover { color: var(--hover); text-decoration-color: currentColor; }
-.event-notice .event-facts { margin-bottom: 0; }
-.event-more {
-  display: block;
-  width: fit-content;
-  margin-top: 3px;
-}
 .event-page { container-type: inline-size; }
 .event-page-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
 .event-page-overview.has-poster { grid-template-columns: minmax(0, 1fr) 200px; }
