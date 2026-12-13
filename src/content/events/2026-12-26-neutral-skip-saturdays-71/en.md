@@ -4,7 +4,7 @@ draft: false
 venueId: "main"
 poster: "/events/avatar-poster.webp"
 posterSize: { "width": 400, "height": 560 }
-date: "2026-12-26"
+date: "2026-12-19"
 time: "15:00 – 20:00"
 eventStatus: "EventScheduled"
 title: "Neutral Skip Saturdays #71"
